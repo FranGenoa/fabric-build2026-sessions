@@ -1,0 +1,30 @@
+table bridge_session_tag
+	lineageTag: c4d7dbc3-3795-4622-a030-a05f66467608
+	sourceLineageTag: [gold].[bridge_session_tag]
+
+	column session_id
+		dataType: string
+		lineageTag: aa1758d4-4217-4ef2-aff9-9bf8e058b8d6
+		sourceLineageTag: session_id
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_key
+		dataType: int64
+		formatString: 0
+		lineageTag: de468874-9036-48f1-90e5-dfff5f4cc57a
+		sourceLineageTag: tag_key
+		summarizeBy: sum
+		sourceColumn: tag_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_session_tag = entity
+		mode: directLake
+		source
+			entityName: bridge_session_tag
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

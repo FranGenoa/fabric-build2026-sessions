@@ -1,0 +1,38 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "a1ov0000000000000005",
+    "position": {
+        "x": 936,
+        "y": 90,
+        "z": 4,
+        "height": 110,
+        "width": 296,
+        "tabOrder": 4
+    },
+    "visual": {
+        "visualType": "cardVisual",
+        "query": {
+            "queryState": {
+                "Data": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "% Recorded"
+                                }
+                            },
+                            "queryRef": "fact_session.% Recorded",
+                            "nativeQueryRef": "% Recorded"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

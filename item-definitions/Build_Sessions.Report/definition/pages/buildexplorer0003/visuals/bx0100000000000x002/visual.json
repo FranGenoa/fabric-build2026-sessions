@@ -1,0 +1,100 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "bx0100000000000x002",
+    "position": {
+        "x": 730.6367561596068,
+        "y": 173.43285637298578,
+        "z": 3600,
+        "height": 77.7570093457944,
+        "width": 194.39252336448598,
+        "tabOrder": 3600
+    },
+    "visual": {
+        "visualType": "textSlicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "description"
+                                }
+                            },
+                            "queryRef": "dim_session.description",
+                            "nativeQueryRef": "description",
+                            "format": "G"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "slicerSettings": [
+                {
+                    "properties": {
+                        "multiselect": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "inputText": [
+                {
+                    "properties": {
+                        "placeholder": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Description keywords'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "visualHeader": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

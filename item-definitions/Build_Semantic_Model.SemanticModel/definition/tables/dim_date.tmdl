@@ -1,0 +1,61 @@
+table dim_date
+	lineageTag: 800ff135-0102-46d0-b882-9ddc972d870f
+	sourceLineageTag: [gold].[dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cfe33b96-d121-4e75-97e3-ce2c909dced4
+		sourceLineageTag: date_key
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: General Date
+		lineageTag: 42d22478-2b4b-4685-bf31-5b897836913a
+		sourceLineageTag: full_date
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column cal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 16313281-3b8f-43ed-807d-5df5d6d6ccbc
+		sourceLineageTag: cal_year
+		summarizeBy: sum
+		sourceColumn: cal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 85c3b1f4-8765-4e3c-a81d-d9d8c62e6758
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 21ad293f-3f59-4e47-b403-8e591437860f
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

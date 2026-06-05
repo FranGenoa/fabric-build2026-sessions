@@ -1,0 +1,38 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "a1ov0000000000000003",
+    "position": {
+        "x": 328,
+        "y": 90,
+        "z": 2,
+        "height": 110,
+        "width": 296,
+        "tabOrder": 2
+    },
+    "visual": {
+        "visualType": "cardVisual",
+        "query": {
+            "queryState": {
+                "Data": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Speakers"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Speakers",
+                            "nativeQueryRef": "Total Speakers"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "32b1f2199977a0223a6e",
+    "position": {
+        "x": 28.41121495327103,
+        "y": 14.953271028037385,
+        "z": 4001,
+        "height": 52.33644859813084,
+        "width": 629.5327102803739,
+        "tabOrder": 4001
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Microsoft Build 2026 — Session Explorer",
+                                        "textStyle": {
+                                            "fontWeight": "bold",
+                                            "fontSize": "24px",
+                                            "color": "#000000"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

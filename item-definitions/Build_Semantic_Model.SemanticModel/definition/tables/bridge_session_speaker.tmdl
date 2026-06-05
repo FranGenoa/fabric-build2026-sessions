@@ -1,0 +1,38 @@
+table bridge_session_speaker
+	lineageTag: 332cb42f-b3f1-4d7d-a9e8-337bca572664
+	sourceLineageTag: [gold].[bridge_session_speaker]
+
+	column session_id
+		dataType: string
+		lineageTag: b01481de-37c9-4549-bf72-f48193c33109
+		sourceLineageTag: session_id
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column speaker_key
+		dataType: string
+		lineageTag: 8407688f-2971-4ba3-94b9-bc9a395e9960
+		sourceLineageTag: speaker_key
+		summarizeBy: none
+		sourceColumn: speaker_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column speaker_type
+		dataType: string
+		lineageTag: e4f010b2-f54a-405c-a66b-5169895a3fe0
+		sourceLineageTag: speaker_type
+		summarizeBy: none
+		sourceColumn: speaker_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_session_speaker = entity
+		mode: directLake
+		source
+			entityName: bridge_session_speaker
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

@@ -1,0 +1,136 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "fa0e10b2c3d4e5f60a07",
+    "position": {
+        "x": 320,
+        "y": 406,
+        "z": 6,
+        "height": 296,
+        "width": 936,
+        "tabOrder": 6
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_code"
+                                }
+                            },
+                            "queryRef": "dim_session.session_code",
+                            "nativeQueryRef": "session_code"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "title"
+                                }
+                            },
+                            "queryRef": "dim_session.title",
+                            "nativeQueryRef": "title"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_type"
+                                }
+                            },
+                            "queryRef": "dim_session.session_type",
+                            "nativeQueryRef": "session_type"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "level"
+                                }
+                            },
+                            "queryRef": "dim_session.level",
+                            "nativeQueryRef": "level"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "attendance_mode"
+                                }
+                            },
+                            "queryRef": "dim_session.attendance_mode",
+                            "nativeQueryRef": "attendance_mode"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_url"
+                                }
+                            },
+                            "queryRef": "dim_session.session_url",
+                            "nativeQueryRef": "session_url"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "slide_deck_url"
+                                }
+                            },
+                            "queryRef": "dim_session.slide_deck_url",
+                            "nativeQueryRef": "slide_deck_url"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Speakers"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Speakers",
+                            "nativeQueryRef": "Total Speakers"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

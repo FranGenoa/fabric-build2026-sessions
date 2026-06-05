@@ -1,0 +1,75 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "a1ov0000000000000007",
+    "position": {
+        "x": 440,
+        "y": 216,
+        "z": 6,
+        "height": 300,
+        "width": 400,
+        "tabOrder": 6
+    },
+    "visual": {
+        "visualType": "clusteredColumnChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "level"
+                                }
+                            },
+                            "queryRef": "dim_session.level",
+                            "nativeQueryRef": "level",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Sessions"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Sessions",
+                            "nativeQueryRef": "Total Sessions"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "fact_session"
+                                    }
+                                },
+                                "Property": "Total Sessions"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

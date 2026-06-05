@@ -1,0 +1,272 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "bx0100000000000tb01",
+    "position": {
+        "x": 16.051608235613298,
+        "y": 272.8773400054261,
+        "z": 4000,
+        "height": 430.9239441714647,
+        "width": 1248.3212250926958,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_code"
+                                }
+                            },
+                            "queryRef": "dim_session.session_code",
+                            "nativeQueryRef": "session_code"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "title"
+                                }
+                            },
+                            "queryRef": "dim_session.title",
+                            "nativeQueryRef": "title"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "description"
+                                }
+                            },
+                            "queryRef": "dim_session.description",
+                            "nativeQueryRef": "description"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_url"
+                                }
+                            },
+                            "queryRef": "dim_session.session_url",
+                            "nativeQueryRef": "session_url"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "slide_deck_url"
+                                }
+                            },
+                            "queryRef": "dim_session.slide_deck_url",
+                            "nativeQueryRef": "slide_deck_url"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_type"
+                                }
+                            },
+                            "queryRef": "dim_session.session_type",
+                            "nativeQueryRef": "session_type"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "level"
+                                }
+                            },
+                            "queryRef": "dim_session.level",
+                            "nativeQueryRef": "level"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Speakers"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Speakers",
+                            "nativeQueryRef": "Total Speakers"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "dim_session"
+                                    }
+                                },
+                                "Property": "slide_deck_url"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {
+                        "urlIcon": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "wordWrap": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "webURL": {
+                            "expr": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "dim_session"
+                                                }
+                                            },
+                                            "Property": "session_url"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "dim_session.session_url"
+                    }
+                },
+                {
+                    "properties": {
+                        "webURL": {
+                            "expr": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "dim_session"
+                                                }
+                                            },
+                                            "Property": "slide_deck_url"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "dim_session.slide_deck_url"
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "394.30175677400143D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "dim_session.title"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "520D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "dim_session.description"
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

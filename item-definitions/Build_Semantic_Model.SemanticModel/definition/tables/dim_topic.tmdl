@@ -1,0 +1,30 @@
+table dim_topic
+	lineageTag: 08558af7-0f69-4946-b46d-faaf66365441
+	sourceLineageTag: [gold].[dim_topic]
+
+	column topic_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cc36d4e-a381-44b2-bf5f-7f4e097da691
+		sourceLineageTag: topic_key
+		summarizeBy: sum
+		sourceColumn: topic_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_name
+		dataType: string
+		lineageTag: 75efdd1b-f6bf-4c0c-9906-a074c6ead4a6
+		sourceLineageTag: topic_name
+		summarizeBy: none
+		sourceColumn: topic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_topic = entity
+		mode: directLake
+		source
+			entityName: dim_topic
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

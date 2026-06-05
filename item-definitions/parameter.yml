@@ -1,0 +1,35 @@
+find_replace:
+  # Source workspace GUID -> the workspace fabric-cicd is publishing into.
+  # Appears in both notebooks (default_lakehouse_workspace_id) and the
+  # semantic model Direct Lake OneLake URL (expressions.tmdl).
+  - find_value: "2f9d16c8-100f-47f6-a96d-56934bf56d82"
+    replace_value:
+      _ALL_: "$workspace.$id"
+
+  # Source lakehouse GUID -> the schema-enabled lakehouse created at deploy time.
+  # The id is injected by deploy.py via the environment variable
+  # "$ENV:TARGET_LAKEHOUSE_ID" (enabled by the env-var feature flag). The name is
+  # uppercase because Windows normalizes os.environ keys to uppercase.
+  # Appears in both notebooks (default_lakehouse) and the semantic model
+  # Direct Lake OneLake URL (expressions.tmdl).
+  - find_value: "5332135d-e2af-4453-bb8a-fcfa42060857"
+    replace_value:
+      _ALL_: "$ENV:TARGET_LAKEHOUSE_ID"
+
+  # Report byConnection: rebind the workspace token in the connection string to
+  # the target workspace id. Regex replaces only the captured group (the old
+  # workspace name "Build"), leaving the surrounding "myorg/...;" intact.
+  - find_value: "myorg/(Build);"
+    is_regex: "true"
+    replace_value:
+      _ALL_: "$workspace.$id"
+    item_type: "Report"
+    file_path: "/Build_Sessions.Report/definition.pbir"
+
+  # Report byConnection: rebind the semantic model id to the model deployed in
+  # this run (resolved after publish by fabric-cicd).
+  - find_value: "fb08dd82-34c5-4720-a84f-55224ef6d97e"
+    replace_value:
+      _ALL_: "$items.SemanticModel.Build_Semantic_Model.$id"
+    item_type: "Report"
+    file_path: "/Build_Sessions.Report/definition.pbir"

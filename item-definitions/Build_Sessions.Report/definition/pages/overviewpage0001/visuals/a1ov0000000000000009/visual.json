@@ -1,0 +1,57 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "a1ov0000000000000009",
+    "position": {
+        "x": 24,
+        "y": 532,
+        "z": 8,
+        "height": 170,
+        "width": 560,
+        "tabOrder": 8
+    },
+    "visual": {
+        "visualType": "clusteredColumnChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_date"
+                                        }
+                                    },
+                                    "Property": "day_name"
+                                }
+                            },
+                            "queryRef": "dim_date.day_name",
+                            "nativeQueryRef": "day_name",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Sessions"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Sessions",
+                            "nativeQueryRef": "Total Sessions"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

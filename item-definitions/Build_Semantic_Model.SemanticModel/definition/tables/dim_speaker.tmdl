@@ -1,0 +1,83 @@
+table dim_speaker
+	lineageTag: 1500528a-eec4-46d6-8964-c385bb5298c8
+	sourceLineageTag: [gold].[dim_speaker]
+
+	column speaker_key
+		dataType: string
+		lineageTag: 38a22e22-31c0-481e-9dc0-9c85cc192123
+		sourceLineageTag: speaker_key
+		summarizeBy: none
+		sourceColumn: speaker_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column speaker_id
+		dataType: string
+		lineageTag: 2f685f81-d2b1-46a2-9f30-9ecb59eea62b
+		sourceLineageTag: speaker_id
+		summarizeBy: none
+		sourceColumn: speaker_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 21492572-f919-4c36-87bd-5e587f24131c
+		sourceLineageTag: full_name
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: b1d9a5d7-e326-4cbb-afb4-fad5fa714885
+		sourceLineageTag: first_name
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 43d114e7-d16e-43da-99e8-01a453c421c6
+		sourceLineageTag: last_name
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: cf521929-864e-4f5c-8a23-73e5739bf685
+		sourceLineageTag: title
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 48c3cef0-109a-4fc0-a19d-e964c897f942
+		sourceLineageTag: company
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column bio
+		dataType: string
+		lineageTag: c4a9aeb0-514b-4a8f-916f-b1b1960887d3
+		sourceLineageTag: bio
+		summarizeBy: none
+		sourceColumn: bio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_speaker = entity
+		mode: directLake
+		source
+			entityName: dim_speaker
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

@@ -1,0 +1,35 @@
+relationship fact_session_to_dim_session
+	fromColumn: fact_session.session_id
+	toColumn: dim_session.session_id
+
+relationship fact_session_to_dim_date
+	fromColumn: fact_session.date_key
+	toColumn: dim_date.date_key
+
+relationship bridge_speaker_to_dim_session
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_session_speaker.session_id
+	toColumn: dim_session.session_id
+
+relationship bridge_speaker_to_dim_speaker
+	fromColumn: bridge_session_speaker.speaker_key
+	toColumn: dim_speaker.speaker_key
+
+relationship bridge_topic_to_dim_session
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_session_topic.session_id
+	toColumn: dim_session.session_id
+
+relationship bridge_topic_to_dim_topic
+	fromColumn: bridge_session_topic.topic_key
+	toColumn: dim_topic.topic_key
+
+relationship bridge_tag_to_dim_session
+	crossFilteringBehavior: bothDirections
+	fromColumn: bridge_session_tag.session_id
+	toColumn: dim_session.session_id
+
+relationship bridge_tag_to_dim_tag
+	fromColumn: bridge_session_tag.tag_key
+	toColumn: dim_tag.tag_key
+

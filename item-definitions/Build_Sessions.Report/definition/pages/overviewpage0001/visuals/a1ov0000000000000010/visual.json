@@ -1,0 +1,80 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "a1ov0000000000000010",
+    "position": {
+        "x": 600,
+        "y": 532,
+        "z": 9,
+        "height": 170,
+        "width": 632,
+        "tabOrder": 9
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "session_code"
+                                }
+                            },
+                            "queryRef": "dim_session.session_code",
+                            "nativeQueryRef": "session_code"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "title"
+                                }
+                            },
+                            "queryRef": "dim_session.title",
+                            "nativeQueryRef": "title"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_session"
+                                        }
+                                    },
+                                    "Property": "level"
+                                }
+                            },
+                            "queryRef": "dim_session.level",
+                            "nativeQueryRef": "level"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "fact_session"
+                                        }
+                                    },
+                                    "Property": "Total Speakers"
+                                }
+                            },
+                            "queryRef": "fact_session.Total Speakers",
+                            "nativeQueryRef": "Total Speakers"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

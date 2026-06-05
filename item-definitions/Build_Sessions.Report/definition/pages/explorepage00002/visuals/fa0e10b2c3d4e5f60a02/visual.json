@@ -1,0 +1,64 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+    "name": "fa0e10b2c3d4e5f60a02",
+    "position": {
+        "x": 24,
+        "y": 90,
+        "z": 1,
+        "height": 190,
+        "width": 280,
+        "tabOrder": 1
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_topic"
+                                        }
+                                    },
+                                    "Property": "topic_name"
+                                }
+                            },
+                            "queryRef": "dim_topic.topic_name",
+                            "nativeQueryRef": "topic_name",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "4282ac0dd3f9121f293c",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "dim_topic"
+                            }
+                        },
+                        "Property": "topic_name"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

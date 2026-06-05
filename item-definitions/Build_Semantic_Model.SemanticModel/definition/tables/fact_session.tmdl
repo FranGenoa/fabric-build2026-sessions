@@ -1,0 +1,188 @@
+table fact_session
+	lineageTag: 665c0a7f-8463-42e0-b66e-43e3fe8c52ea
+	sourceLineageTag: [gold].[fact_session]
+
+	/// Distinct number of sessions in the current filter context.
+	measure 'Total Sessions' = DISTINCTCOUNT ( fact_session[session_id] )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 6e721072-c835-4008-a936-14d9ddec35f6
+
+	/// Distinct speakers presenting in the filtered sessions.
+	measure 'Total Speakers' = DISTINCTCOUNT ( bridge_session_speaker[speaker_key] )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 443a322c-82de-4e03-8db8-272e9ceffaac
+
+	/// Distinct topics covered by the filtered sessions.
+	measure 'Total Topics' = DISTINCTCOUNT ( bridge_session_topic[topic_key] )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 767900f8-31bc-46fb-9ddd-41b3642c2fff
+
+	/// Distinct tags applied to the filtered sessions.
+	measure 'Total Tags' = DISTINCTCOUNT ( bridge_session_tag[tag_key] )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 1ef4feef-2605-4cbe-a2d6-f868f0734173
+
+	/// Total scheduled minutes across the filtered sessions.
+	measure 'Total Minutes' = SUM ( fact_session[duration_minutes] )
+		formatString: #,0
+		displayFolder: Duration
+		lineageTag: 427d0b59-1d19-45c3-88cf-76075ecb466d
+
+	/// Total scheduled hours across the filtered sessions.
+	measure 'Total Hours' = DIVIDE ( [Total Minutes], 60 )
+		formatString: #,0.0
+		displayFolder: Duration
+		lineageTag: ad34be11-0fcc-4c36-aed0-1e9829b6fb18
+
+	/// Average session length in minutes.
+	measure 'Avg Duration (min)' = DIVIDE ( [Total Minutes], [Total Sessions] )
+		formatString: #,0.0
+		displayFolder: Duration
+		lineageTag: f03dccef-9610-4c94-9fab-2c280948ce7c
+
+	/// Average number of speakers per session.
+	measure 'Avg Speakers per Session' = DIVIDE ( [Total Speakers], [Total Sessions] )
+		formatString: #,0.00
+		displayFolder: Ratios
+		lineageTag: 8a534bd3-2ceb-441d-b64c-391263cb1975
+
+	/// Sessions that have a slide deck available.
+	measure 'Sessions with Slides' = CALCULATE ( [Total Sessions], fact_session[has_slides_flag] = 1 )
+		formatString: #,0
+		displayFolder: Content
+		lineageTag: 7478fbbc-7f25-41fb-b8ba-3356d8f3e383
+
+	/// Sessions that have a recording/video available.
+	measure 'Sessions with Video' = CALCULATE ( [Total Sessions], fact_session[has_video_flag] = 1 )
+		formatString: #,0
+		displayFolder: Content
+		lineageTag: 02470b9b-9e92-42bb-b8fd-4f3c8b504203
+
+	/// Sessions intended to be recorded.
+	measure 'Recorded Sessions' = CALCULATE ( [Total Sessions], fact_session[is_recorded_flag] = 1 )
+		formatString: #,0
+		displayFolder: Content
+		lineageTag: 2fac0ba3-07aa-4cb6-8409-991fcd163271
+
+	/// Share of sessions that have a slide deck.
+	measure '% Sessions with Slides' = DIVIDE ( [Sessions with Slides], [Total Sessions] )
+		formatString: 0.0%
+		displayFolder: Content
+		lineageTag: ac4fba89-a6bf-44f0-a3ce-b74c45ed6f23
+
+	/// Share of sessions intended to be recorded.
+	measure '% Recorded' = DIVIDE ( [Recorded Sessions], [Total Sessions] )
+		formatString: 0.0%
+		displayFolder: Content
+		lineageTag: 97044f94-5052-4d20-bd59-a96d807c5563
+
+	column session_id
+		dataType: string
+		lineageTag: a8ae04da-a8d6-4250-86a8-232fe077ab39
+		sourceLineageTag: session_id
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b3e610be-72b0-45bc-92a8-f14beddfa602
+		sourceLineageTag: date_key
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 561718f0-04d1-42a5-a1ca-ba3e2bbf932b
+		sourceLineageTag: duration_minutes
+		summarizeBy: sum
+		sourceColumn: duration_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column speaker_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c192ff53-579c-43f4-8789-efd6470001cb
+		sourceLineageTag: speaker_count
+		summarizeBy: sum
+		sourceColumn: speaker_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e577b1a0-c794-4e78-9666-2ffd56533226
+		sourceLineageTag: topic_count
+		summarizeBy: sum
+		sourceColumn: topic_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fca603d9-5f04-4765-8b6b-904a9dab1ef8
+		sourceLineageTag: tag_count
+		summarizeBy: sum
+		sourceColumn: tag_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_slides_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b65328b-44ae-4474-911f-1c4ec96c85e1
+		sourceLineageTag: has_slides_flag
+		summarizeBy: sum
+		sourceColumn: has_slides_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_video_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: c76b11cc-e5fe-45f6-8c10-a61042948887
+		sourceLineageTag: has_video_flag
+		summarizeBy: sum
+		sourceColumn: has_video_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_recorded_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 995f9f5f-d19c-4e18-a066-578298a378a6
+		sourceLineageTag: is_recorded_flag
+		summarizeBy: sum
+		sourceColumn: is_recorded_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ee18c15e-6599-4f14-b635-ee3769775abd
+		sourceLineageTag: session_count
+		summarizeBy: sum
+		sourceColumn: session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_session = entity
+		mode: directLake
+		source
+			entityName: fact_session
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+

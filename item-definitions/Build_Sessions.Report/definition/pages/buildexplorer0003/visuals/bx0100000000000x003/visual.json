@@ -1,0 +1,95 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "bx0100000000000x003",
+    "position": {
+        "x": 935.4965692437189,
+        "y": 173.43285637298578,
+        "z": 3700,
+        "height": 77.7570093457944,
+        "width": 188.41121495327104,
+        "tabOrder": 3700
+    },
+    "visual": {
+        "visualType": "textSlicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "dim_topic"
+                                        }
+                                    },
+                                    "Property": "topic_name"
+                                }
+                            },
+                            "queryRef": "dim_topic.topic_name",
+                            "nativeQueryRef": "topic_name",
+                            "format": "G"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "slicerSettings": [
+                {
+                    "properties": {
+                        "multiselect": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "inputText": [
+                {
+                    "properties": {
+                        "placeholder": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Topic keywords'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "visualHeader": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

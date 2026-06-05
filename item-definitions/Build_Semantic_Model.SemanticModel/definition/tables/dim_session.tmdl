@@ -1,0 +1,186 @@
+table dim_session
+	lineageTag: d75f86de-ecc9-4fb2-90c3-4946b525c59d
+	sourceLineageTag: [gold].[dim_session]
+
+	column session_id
+		dataType: string
+		lineageTag: b3ca4ff8-9cad-40a6-aa73-27525ba1ffd9
+		sourceLineageTag: session_id
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_code
+		dataType: string
+		lineageTag: 4868f079-f505-468b-8d77-b3f19be85c88
+		sourceLineageTag: session_code
+		summarizeBy: none
+		sourceColumn: session_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 4bcd45fe-9732-4210-abe9-595be7dd52d3
+		sourceLineageTag: title
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 94976398-ba14-4ad2-ad9d-5c1f1924c42e
+		sourceLineageTag: description
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column ai_description
+		dataType: string
+		lineageTag: bd29517f-8995-4a0d-93ee-1a72864437d7
+		sourceLineageTag: ai_description
+		summarizeBy: none
+		sourceColumn: ai_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_audience
+		dataType: string
+		lineageTag: a59da8b2-8c0e-4581-b5bf-8baab1ab02d1
+		sourceLineageTag: target_audience
+		summarizeBy: none
+		sourceColumn: target_audience
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_type
+		dataType: string
+		lineageTag: 7a6c5ef6-f82e-48fa-a576-a5c888871194
+		sourceLineageTag: session_type
+		summarizeBy: none
+		sourceColumn: session_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: string
+		lineageTag: 3dfb491c-35ad-46d9-ba88-0f5b60589f95
+		sourceLineageTag: level
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column attendance_mode
+		dataType: string
+		lineageTag: 27f4a161-960e-4f6b-b997-5973d97fb452
+		sourceLineageTag: attendance_mode
+		summarizeBy: none
+		sourceColumn: attendance_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: b8aaabb2-2a08-41b0-b3ae-b2b340277798
+		sourceLineageTag: location
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column recording_intent
+		dataType: string
+		lineageTag: 555bb56c-bf06-4648-b197-5c0edba05178
+		sourceLineageTag: recording_intent
+		summarizeBy: none
+		sourceColumn: recording_intent
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_slides
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5b382878-627a-45d6-bb4d-b2125f50a41e
+		sourceLineageTag: has_slides
+		summarizeBy: none
+		sourceColumn: has_slides
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_video
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2439dd71-79b3-44c7-bc1e-0db0839fd42d
+		sourceLineageTag: has_video
+		summarizeBy: none
+		sourceColumn: has_video
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_popular
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 576cf0e6-3f20-4fed-ba66-2be12f84aa34
+		sourceLineageTag: is_popular
+		summarizeBy: none
+		sourceColumn: is_popular
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_link
+		dataType: string
+		lineageTag: de44aa8d-b2eb-45b4-9dab-4096f91592e0
+		sourceLineageTag: registration_link
+		summarizeBy: none
+		sourceColumn: registration_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_demand_thumbnail
+		dataType: string
+		lineageTag: 536242ba-9d9d-4cd5-9e09-c60a4b6c47f6
+		sourceLineageTag: on_demand_thumbnail
+		summarizeBy: none
+		sourceColumn: on_demand_thumbnail
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: f7f558c1-f851-46c5-a328-2c1238ca518d
+		sourceLineageTag: sort_rank
+		summarizeBy: sum
+		sourceColumn: sort_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column slide_deck_url
+		dataType: string
+		lineageTag: 76c82bcf-ccac-45e7-838a-e2edcdfe3925
+		sourceLineageTag: slide_deck_url
+		summarizeBy: none
+		sourceColumn: slide_deck_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_url
+		dataType: string
+		lineageTag: e1fafe0c-7b54-4a01-a981-41a92a5f3bde
+		sourceLineageTag: session_url
+		summarizeBy: none
+		sourceColumn: session_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_session = entity
+		mode: directLake
+		source
+			entityName: dim_session
+			schemaName: gold
+			expressionSource: 'DirectLake - MSFT_Build_LH'
+
